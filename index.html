@@ -1,185 +1,469 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="VELORA Digital Studio helps small businesses in Durban and beyond build a professional online presence through website design, social media and branding.">
-  <meta name="theme-color" content="#0b0b0b">
-  <title>VELORA Digital Studio | Build. Elevate. Grow.</title>
-  <style>
-    :root {
-      --black:#0b0b0b; --panel:#151515; --gold:#d4af37; --gold-light:#f0d98a;
-      --ivory:#f8f8f8; --muted:#b8b8b8; --line:rgba(212,175,55,.28);
-      --max:1120px;
-    }
-    * { box-sizing:border-box; }
-    html { scroll-behavior:smooth; }
-    body { margin:0; background:var(--black); color:var(--ivory); font-family:Arial,Helvetica,sans-serif; line-height:1.6; }
-    a { color:inherit; text-decoration:none; }
-    .wrap { width:min(92%,var(--max)); margin:auto; }
-    header { position:sticky; top:0; z-index:10; background:rgba(11,11,11,.94); backdrop-filter:blur(12px); border-bottom:1px solid var(--line); }
-    nav { min-height:76px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
-    .brand { display:flex; align-items:center; gap:11px; }
-    .mark { color:var(--gold); font-family:Georgia,serif; font-size:37px; font-weight:bold; line-height:1; }
-    .brand-name { font-family:Georgia,serif; letter-spacing:4px; font-size:17px; }
-    .brand-sub { display:block; color:var(--gold); font-size:9px; letter-spacing:4px; text-align:center; }
-    .navlinks { display:flex; align-items:center; gap:24px; color:#ddd; font-size:13px; }
-    .navlinks a:hover { color:var(--gold-light); }
-    .btn { display:inline-flex; justify-content:center; align-items:center; gap:9px; padding:13px 20px; border-radius:999px; background:var(--gold); color:#111; font-weight:700; font-size:14px; border:1px solid var(--gold); transition:.2s; }
-    .btn:hover { background:var(--gold-light); transform:translateY(-2px); }
-    .btn.outline { color:var(--gold-light); background:transparent; }
-    .hero { padding:92px 0 80px; background:radial-gradient(ellipse at 82% 20%,rgba(212,175,55,.13),transparent 36%),linear-gradient(135deg,#0b0b0b 45%,#17130a); }
-    .eyebrow { color:var(--gold); text-transform:uppercase; letter-spacing:3px; font-size:11px; font-weight:bold; }
-    h1 { max-width:800px; margin:18px 0; font-family:Georgia,serif; font-size:clamp(42px,7vw,76px); line-height:1.04; font-weight:500; letter-spacing:-1.5px; }
-    h1 span,.gold { color:var(--gold-light); }
-    .hero p { max-width:610px; color:#d0d0d0; font-size:18px; }
-    .actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:30px; }
-    .trustline { margin-top:52px; padding-top:22px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:25px; color:#c7c7c7; font-size:13px; }
-    section { padding:78px 0; }
-    .section-head { max-width:650px; margin-bottom:34px; }
-    h2 { font-family:Georgia,serif; font-weight:500; font-size:clamp(31px,4vw,47px); line-height:1.15; margin:10px 0 14px; }
-    .section-head p,.muted { color:var(--muted); }
-    .grid { display:grid; grid-template-columns:repeat(4,1fr); gap:15px; }
-    .card { background:linear-gradient(145deg,#191919,#101010); border:1px solid var(--line); border-radius:16px; padding:24px; }
-    .icon { color:var(--gold); font-size:25px; margin-bottom:16px; }
-    .card h3 { margin:0 0 8px; font-size:18px; }
-    .card p { margin:0; color:var(--muted); font-size:14px; }
-    .about { background:#111; border-top:1px solid #242018; border-bottom:1px solid #242018; }
-    .about-grid { display:grid; grid-template-columns:1.1fr .9fr; gap:45px; align-items:center; }
-    .values { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
-    .value { border:1px solid var(--line); border-radius:12px; padding:17px; color:var(--gold-light); }
-    .value small { display:block; color:var(--muted); margin-top:4px; }
-    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
-    .step-number { color:var(--gold); font-family:Georgia,serif; font-size:32px; }
-    .work-note { border:1px dashed rgba(212,175,55,.5); background:rgba(212,175,55,.06); border-radius:14px; padding:22px; color:#ddd; }
-    .contact { background:radial-gradient(ellipse at 50% 100%,rgba(212,175,55,.12),transparent 55%),#111; }
-    .contact-box { display:grid; grid-template-columns:1fr 1fr; gap:30px; background:#171717; border:1px solid var(--line); border-radius:20px; padding:32px; }
-    .contact-list { display:grid; gap:14px; margin-top:20px; }
-    .contact-item { color:#ddd; overflow-wrap:anywhere; }
-    .contact-item strong { color:var(--gold-light); display:block; font-size:12px; letter-spacing:1px; text-transform:uppercase; }
-    footer { padding:28px 0; border-top:1px solid var(--line); color:#999; font-size:12px; }
-    .footer-inner { display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; }
-    @media(max-width:850px) { .grid { grid-template-columns:repeat(2,1fr); } .navlinks { gap:12px; } .about-grid { grid-template-columns:1fr; } }
-    @media(max-width:620px) {
-      nav { min-height:68px; } .navlinks a:not(.btn) { display:none; } .navlinks .btn { padding:10px 13px; font-size:12px; }
-      .hero { padding:70px 0 58px; } section { padding:60px 0; } .grid,.steps,.contact-box { grid-template-columns:1fr; }
-      .contact-box { padding:23px; } .trustline { gap:12px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Start your project with VELORA Digital Studio.">
+<meta name="theme-color" content="#0b0b0b">
+<title>VELORA Digital Studio | Start a Project</title>
+<style>
+:root {
+  --bg:#0b0b0b;
+  --panel:#151515;
+  --gold:#d4af37;
+  --gold2:#f0d98a;
+  --ivory:#f8f7f2;
+  --muted:#aaa69b;
+  --line:rgba(212,175,55,.25);
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;background:var(--bg);color:var(--ivory);
+  font:15px/1.65 Arial,Helvetica,sans-serif;
+}
+a {color:inherit;text-decoration:none}
+button,input,textarea,select {font:inherit}
+.wrap {width:min(92%,1120px);margin:auto}
+header {
+  position:sticky;top:0;z-index:20;
+  background:rgba(11,11,11,.96);
+  border-bottom:1px solid var(--line);
+}
+nav {
+  min-height:76px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.brand {display:flex;align-items:center;gap:11px}
+.mark {font:bold 38px Georgia;color:var(--gold)}
+.brand-name {font:18px Georgia;letter-spacing:4px}
+.brand-sub {
+  display:block;color:var(--gold);font-size:9px;
+  letter-spacing:4px;text-align:center;
+}
+.navlinks {display:flex;align-items:center;gap:24px}
+.navlinks a:hover {color:var(--gold2)}
+.btn {
+  border:1px solid var(--gold);border-radius:999px;
+  padding:12px 20px;background:var(--gold);color:#111;
+  font-weight:bold;display:inline-flex;align-items:center;
+  justify-content:center;cursor:pointer;
+}
+.btn:hover {background:var(--gold2)}
+.btn.ghost {background:transparent;color:var(--gold2)}
+.hero {
+  padding:88px 0 70px;
+  background:radial-gradient(ellipse at 80% 20%,rgba(212,175,55,.15),transparent 38%),linear-gradient(135deg,#0b0b0b 48%,#191509);
+}
+.eyebrow {
+  color:var(--gold);font-size:11px;font-weight:bold;
+  letter-spacing:3px;text-transform:uppercase;
+}
+.hero h1 {
+  font:500 clamp(42px,7vw,76px)/1.05 Georgia;
+  margin:17px 0;max-width:800px;
+}
+.gold {color:var(--gold2)}
+.hero p {max-width:650px;color:#d0cec7;font-size:18px}
+.hero-actions {display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.trust {
+  display:flex;gap:22px;flex-wrap:wrap;
+  border-top:1px solid var(--line);margin-top:48px;
+  padding-top:20px;color:#c9c5b9;font-size:13px;
+}
+.section {padding:72px 0}
+.section-head {max-width:690px;margin-bottom:30px}
+.section h2 {font:500 clamp(31px,4vw,46px)/1.15 Georgia;margin:10px 0}
+.muted {color:var(--muted)}
+.cards {display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card {
+  padding:22px;border:1px solid var(--line);
+  border-radius:16px;background:linear-gradient(145deg,#191919,#101010);
+}
+.card .symbol {color:var(--gold);font-size:25px}
+.card h3 {margin:8px 0}
+.card p {color:var(--muted);font-size:14px;margin:0}
+.band {background:#111;border-block:1px solid #29251a}
+.about-grid {
+  display:grid;grid-template-columns:1.2fr .8fr;
+  gap:40px;align-items:center;
+}
+.values {display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.value {
+  padding:16px;border:1px solid var(--line);
+  border-radius:12px;color:var(--gold2);
+}
+.value small {display:block;color:var(--muted)}
+.start {
+  background:radial-gradient(ellipse at 50% 0,rgba(212,175,55,.10),transparent 45%),#101010;
+}
+.wizard {
+  max-width:850px;margin:auto;border:1px solid var(--line);
+  border-radius:22px;background:linear-gradient(145deg,#191919,#101010);
+  padding:clamp(20px,4vw,38px);
+}
+.wizard-top {display:flex;justify-content:space-between;gap:15px;margin-bottom:20px}
+.step-count {color:var(--gold2);font-size:12px;letter-spacing:1px}
+.progress {height:5px;background:#333;border-radius:20px;overflow:hidden;margin-bottom:28px}
+.progress span {
+  display:block;height:100%;width:25%;
+  background:linear-gradient(90deg,var(--gold),var(--gold2));
+  transition:width .25s;
+}
+.page {display:none;animation:fade .25s ease}
+.page.active {display:block}
+@keyframes fade {
+  from {opacity:.3;transform:translateX(10px)}
+  to {opacity:1;transform:none}
+}
+.page h3 {font:500 clamp(25px,4vw,34px) Georgia;margin:5px 0 8px}
+.page>p {color:var(--muted);margin-top:0}
+.fields {display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+.field {display:grid;gap:7px}
+.field.full {grid-column:1/-1}
+.field label {font-size:13px;color:#e5dfd0;font-weight:600}
+.field input,.field textarea,.field select {
+  width:100%;background:#0e0e0e;color:var(--ivory);
+  border:1px solid #454137;border-radius:10px;
+  padding:13px 14px;outline:none;
+}
+.field input:focus,.field textarea:focus,.field select:focus {border-color:var(--gold)}
+.field textarea {min-height:120px;resize:vertical}
+.field small {font-size:12px;color:var(--muted)}
+.choice-grid {display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.choice {
+  display:flex;gap:10px;align-items:flex-start;
+  padding:15px;border:1px solid #494336;border-radius:12px;
+  background:#111;cursor:pointer;
+}
+.choice:has(input:checked) {border-color:var(--gold);background:rgba(212,175,55,.08)}
+.choice input {accent-color:var(--gold);margin-top:5px}
+.choice b {display:block;font-size:14px}
+.choice small {display:block;color:var(--muted);font-size:12px}
+.upload {
+  border:1px dashed #766638;border-radius:13px;
+  padding:20px;background:rgba(212,175,55,.04);
+}
+.upload input {border:0;padding:10px 0}
+.file-list {font-size:12px;color:var(--gold2);margin-top:8px;overflow-wrap:anywhere}
+.wizard-actions {
+  display:flex;justify-content:space-between;gap:12px;
+  margin-top:28px;padding-top:20px;border-top:1px solid #39352a;
+}
+.wizard-actions .btn:disabled {opacity:.4;cursor:not-allowed}
+.privacy {font-size:12px;color:var(--muted);margin-top:18px}
+.notice {
+  padding:14px;border-radius:10px;
+  background:rgba(212,175,55,.07);
+  border:1px solid var(--line);color:#d7d0bd;
+  font-size:13px;margin-top:16px;
+}
+.promise {
+  padding:24px;border:1px solid var(--line);
+  border-radius:16px;background:#151515;
+}
+.promise strong {color:var(--gold2)}
+.steps-intro {
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:32px;align-items:center;
+}
+footer {border-top:1px solid var(--line);padding:27px 0;color:#999;font-size:12px}
+.foot {display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(max-width:850px) {
+  .cards {grid-template-columns:repeat(2,1fr)}
+  .steps-intro,.about-grid {grid-template-columns:1fr}
+}
+@media(max-width:620px) {
+  nav {min-height:68px}
+  .navlinks a:not(.btn) {display:none}
+  .navlinks .btn {padding:10px 14px;font-size:12px}
+  .hero {padding:65px 0 55px}
+  .section {padding:55px 0}
+  .cards,.fields,.choice-grid {grid-template-columns:1fr}
+  .field.full {grid-column:auto}
+  .wizard {padding:19px}
+  .wizard-actions .btn {padding:11px 15px}
+  .trust {gap:10px}
+}
+</style>
 </head>
 <body>
+
 <header>
-  <div class="wrap">
-    <nav aria-label="Main navigation">
-      <a class="brand" href="#home" aria-label="VELORA Digital Studio home">
-        <span class="mark">V</span>
-        <span><span class="brand-name">VELORA</span><span class="brand-sub">DIGITAL STUDIO</span></span>
-      </a>
-      <div class="navlinks">
-        <a href="#services">Services</a><a href="#about">About</a><a href="#process">Our Process</a>
-        <a class="btn" href="#contact">Get in touch</a>
-      </div>
-    </nav>
-  </div>
+<div class="wrap">
+<nav>
+<a class="brand" href="#home">
+<span class="mark">V</span>
+<span>
+<span class="brand-name">VELORA</span>
+<span class="brand-sub">DIGITAL STUDIO</span>
+</span>
+</a>
+<div class="navlinks">
+<a href="#services">Services</a>
+<a href="#about">About</a>
+<a class="btn" href="#start">Start a project →</a>
+</div>
+</nav>
+</div>
 </header>
 
 <main>
-  <section class="hero" id="home">
-    <div class="wrap">
-      <div class="eyebrow">Your digital growth partner · Durban, South Africa</div>
-      <h1>Build. Elevate.<br><span>Grow.</span></h1>
-      <p>We help small businesses look professional, get noticed and grow online — with thoughtful websites, engaging content and clear digital branding.</p>
-      <div class="actions">
-        <a class="btn" href="#contact">Let's grow your business <span aria-hidden="true">→</span></a>
-        <a class="btn outline" href="#services">Explore our services</a>
-      </div>
-      <div class="trustline"><span>✦ Website development</span><span>✦ Social media content</span><span>✦ Digital promotion</span><span>✦ Branding</span></div>
-    </div>
-  </section>
 
-  <section id="services">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">What we do</div>
-        <h2>Digital essentials for <span class="gold">growing businesses.</span></h2>
-        <p>Practical creative services that help your business show up consistently and professionally online.</p>
-      </div>
-      <div class="grid">
-        <article class="card"><div class="icon">⌘</div><h3>Website Development</h3><p>Clean, mobile-friendly websites that explain what you offer and make it easy for customers to contact you.</p></article>
-        <article class="card"><div class="icon">▣</div><h3>Social Media Content</h3><p>Promotional graphics and short-form content designed to make your business easier to notice.</p></article>
-        <article class="card"><div class="icon">↗</div><h3>Digital Promotion</h3><p>Content planning and campaign support to help you reach the right local audience. Paid ad spend is separate.</p></article>
-        <article class="card"><div class="icon">◇</div><h3>Branding</h3><p>Consistent visual identity, promotional designs and brand basics that help your business look recognisable.</p></article>
-      </div>
-    </div>
-  </section>
+<section class="hero" id="home">
+<div class="wrap">
+<div class="eyebrow">Your digital growth partner · Durban, South Africa</div>
+<h1>Your next chapter<br>starts <span class="gold">online.</span></h1>
+<p>Thoughtful websites, distinctive branding and digital support for businesses ready to make a stronger impression.</p>
+<div class="hero-actions">
+<a class="btn" href="#start">Start your project →</a>
+<a class="btn ghost" href="#services">Explore our services</a>
+</div>
+<div class="trust">
+<span>✦ Clear communication</span>
+<span>✦ Tailored solutions</span>
+<span>✦ No-obligation enquiry</span>
+<span>✦ Durban-based studio</span>
+</div>
+</div>
+</section>
 
-  <section class="about" id="about">
-    <div class="wrap about-grid">
-      <div>
-        <div class="eyebrow">About VELORA</div>
-        <h2>Big ambition.<br><span class="gold">Personal service.</span></h2>
-        <p class="muted">VELORA Digital Studio is a growing creative agency based in Durban, KwaZulu-Natal. We help small local businesses strengthen their online presence with clear design, useful content and approachable service.</p>
-        <p class="muted">Our approach is simple: understand your business, create what it needs, and help you show up online with confidence.</p>
-      </div>
-      <div class="values">
-        <div class="value">✧ Trust<small>Honest communication</small></div>
-        <div class="value">✧ Quality<small>Care in every detail</small></div>
-        <div class="value">✧ Growth<small>Progress with purpose</small></div>
-        <div class="value">✧ Excellence<small>Professional standards</small></div>
-      </div>
-    </div>
-  </section>
+<section class="section" id="services">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow">What we can help with</div>
+<h2>Creative services. <span class="gold">One clear direction.</span></h2>
+<p class="muted">Choose one service or tell us about a bigger idea. We'll review your request and discuss a suitable plan.</p>
+</div>
+<div class="cards">
+<article class="card"><div class="symbol">⌘</div><h3>Website design</h3><p>Modern, mobile-friendly websites that explain your offer and help customers reach you.</p></article>
+<article class="card"><div class="symbol">▣</div><h3>Social media</h3><p>Content planning and creative assets to help your business communicate consistently.</p></article>
+<article class="card"><div class="symbol">↗</div><h3>Digital promotion</h3><p>Campaign and promotional support to help your business reach relevant audiences.</p></article>
+<article class="card"><div class="symbol">◇</div><h3>Brand identity</h3><p>Visual direction and brand materials that make your business more recognisable.</p></article>
+</div>
+</div>
+</section>
 
-  <section id="process">
-    <div class="wrap">
-      <div class="section-head">
-        <div class="eyebrow">How it works</div>
-        <h2>A clear process, <span class="gold">from idea to online.</span></h2>
-        <p>Every project starts with a conversation so we can understand your goals before recommending a service.</p>
-      </div>
-      <div class="steps">
-        <article class="card"><div class="step-number">01</div><h3>Tell us about your business</h3><p>Share what you do, who you serve and what you want to improve.</p></article>
-        <article class="card"><div class="step-number">02</div><h3>Plan the right solution</h3><p>We'll discuss the scope, timeline, deliverables and quote before work begins.</p></article>
-        <article class="card"><div class="step-number">03</div><h3>Build and refine</h3><p>We create the agreed work, gather your feedback and prepare it for launch.</p></article>
-      </div>
-    </div>
-  </section>
+<section class="section band" id="about">
+<div class="wrap about-grid">
+<div>
+<div class="eyebrow">The VELORA approach</div>
+<h2>Professional work.<br><span class="gold">A personal process.</span></h2>
+<p class="muted">VELORA Digital Studio is a growing creative studio based in Durban, KwaZulu-Natal. We believe good digital work starts with listening. Tell us where your business is now and where you want it to go; we'll take time to understand the brief before proposing the next step.</p>
+</div>
+<div class="values">
+<div class="value">✧ Transparency<small>Clear scope and communication</small></div>
+<div class="value">✧ Care<small>Thoughtful attention to detail</small></div>
+<div class="value">✧ Collaboration<small>Your goals guide the work</small></div>
+<div class="value">✧ Progress<small>Practical steps that make sense</small></div>
+</div>
+</div>
+</section>
 
-  <section>
-    <div class="wrap">
-      <div class="work-note"><strong class="gold">Our portfolio is growing.</strong><br>We're currently developing selected sample projects. Contact us to discuss your business and see relevant examples as they become available.</div>
-    </div>
-  </section>
+<section class="section start" id="start">
+<div class="wrap">
+<div class="section-head">
+<div class="eyebrow">New client enquiries</div>
+<h2>Let's get to know <span class="gold">your project.</span></h2>
+<p class="muted">Move through the steps below. Share a few details, choose the support you need and send your brief to our team.</p>
+</div>
 
-  <section class="contact" id="contact">
-    <div class="wrap">
-      <div class="contact-box">
-        <div>
-          <div class="eyebrow">Let's talk</div>
-          <h2>Ready to take your business <span class="gold">further?</span></h2>
-          <p class="muted">Tell us what you're building. We'll get back to you to discuss the next steps.</p>
-          <div class="actions">
-            <a class="btn" href="https://wa.me/27784954635?text=Hi%20VELORA%20Digital%20Studio%2C%20I%27d%20like%20to%20enquire%20about%20your%20services.">Chat on WhatsApp</a>
-            <a class="btn outline" href="mailto:kwanelesu325@gmail.com?subject=VELORA%20Digital%20Studio%20Enquiry">Send an email</a>
-          </div>
-        </div>
-        <div class="contact-list">
-          <div class="contact-item"><strong>WhatsApp</strong>+27 78 495 4635</div>
-          <div class="contact-item"><strong>Email</strong>kwanelesu325@gmail.com</div>
-          <div class="contact-item"><strong>Location</strong>Durban, KwaZulu-Natal, South Africa</div>
-          <div class="contact-item"><strong>Availability</strong>By appointment / enquiry</div>
-        </div>
-      </div>
-    </div>
-  </section>
+<form class="wizard" id="projectForm">
+<div class="wizard-top">
+<span class="eyebrow">Project enquiry</span>
+<span class="step-count" id="stepCount">STEP 1 OF 4</span>
+</div>
+<div class="progress"><span id="progressBar"></span></div>
+
+<!-- STEP 1 -->
+<div class="page active">
+<h3>First, who are we speaking with?</h3>
+<p>Give us your contact details so we can respond to your enquiry.</p>
+<div class="fields">
+<div class="field"><label for="name">Your name *</label><input id="name" name="name" required placeholder="Full name"></div>
+<div class="field"><label for="business">Business / brand name *</label><input id="business" name="business" required placeholder="Your business name"></div>
+<div class="field"><label for="email">Email address *</label><input id="email" name="email" type="email" required placeholder="you@example.com"></div>
+<div class="field"><label for="phone">WhatsApp / phone number *</label><input id="phone" name="phone" type="tel" required placeholder="+27 ..."></div>
+<div class="field full"><label for="location">Business location</label><input id="location" name="location" placeholder="City, country"></div>
+</div>
+</div>
+
+<!-- STEP 2 -->
+<div class="page">
+<h3>What would you like us to create?</h3>
+<p>Select all the services you're interested in.</p>
+<div class="choice-grid">
+<label class="choice"><input type="checkbox" name="services" value="Website design / development"><span><b>Website design / development</b><small>A new website or an update.</small></span></label>
+<label class="choice"><input type="checkbox" name="services" value="Social media content"><span><b>Social media content</b><small>Creative posts, reels and planning.</small></span></label>
+<label class="choice"><input type="checkbox" name="services" value="Digital promotion"><span><b>Digital promotion</b><small>Campaign and online visibility support.</small></span></label>
+<label class="choice"><input type="checkbox" name="services" value="Branding / graphic design"><span><b>Branding / graphic design</b><small>Logo direction and brand materials.</small></span></label>
+<label class="choice"><input type="checkbox" name="services" value="Other creative support"><span><b>Something else</b><small>Tell us about a different project.</small></span></label>
+<label class="choice"><input type="checkbox" name="services" value="Not sure yet"><span><b>I'm not sure yet</b><small>Help me work out what I need.</small></span></label>
+</div>
+<div class="fields">
+<div class="field"><label for="budget">Estimated budget</label><select id="budget" name="budget"><option>Not decided yet</option><option>Under R1,000</option><option>R1,000 – R3,000</option><option>R3,000 – R7,500</option><option>R7,500+</option><option>Prefer to discuss</option></select></div>
+<div class="field"><label for="timeline">When would you like to start?</label><select id="timeline" name="timeline"><option>As soon as possible</option><option>Within 2–4 weeks</option><option>Within 1–3 months</option><option>Just exploring options</option></select></div>
+</div>
+</div>
+
+<!-- STEP 3 -->
+<div class="page">
+<h3>Tell us about the idea.</h3>
+<p>The more context you provide, the better we'll understand what you're looking for.</p>
+<div class="fields">
+<div class="field full"><label for="brief">Describe what you need *</label><textarea id="brief" name="brief" required placeholder="What does your business do? What would you like VELORA to make or improve?"></textarea></div>
+<div class="field full"><label for="references">Examples or websites you like</label><input id="references" name="references" placeholder="Paste links or describe a style you like"></div>
+</div>
+</div>
+
+<!-- STEP 4 -->
+<div class="page">
+<h3>Any files to share?</h3>
+<p>Select a logo, images, brand guide or project brief to refer to.</p>
+<div class="upload">
+<div class="field">
+<label for="files">Attach project files (optional)</label>
+<input id="files" name="files" type="file" multiple accept=".pdf,.doc,.docx,.png,.jpg,.jpeg,.webp">
+<small>PDF, DOC/DOCX, PNG, JPG or WEBP. Do not attach passwords, banking details or sensitive identity documents.</small>
+<div class="file-list" id="fileList">No files selected.</div>
+</div>
+</div>
+<div class="notice">
+<strong class="gold">Before you submit:</strong>
+Your enquiry opens a WhatsApp message to VELORA. Files are not uploaded automatically. Attach them in the WhatsApp chat after it opens, if needed.
+</div>
+<div class="fields">
+<div class="field full">
+<label class="choice">
+<input type="checkbox" id="consent" required>
+<span><b>I agree that VELORA may contact me about this enquiry.</b><small>We will use these details to respond to your project request.</small></span>
+</label>
+</div>
+</div>
+</div>
+
+<div class="wizard-actions">
+<button class="btn ghost" type="button" id="backBtn" disabled>← Back</button>
+<button class="btn" type="button" id="nextBtn">Continue →</button>
+</div>
+<p class="privacy">No payment is taken through this form. We'll discuss the scope and provide a quote before work begins.</p>
+</form>
+</div>
+</section>
+
+<section class="section">
+<div class="wrap steps-intro">
+<div>
+<div class="eyebrow">What happens next</div>
+<h2>Clear steps. <span class="gold">No surprises.</span></h2>
+<p class="muted">After receiving your enquiry, we'll review your brief, contact you to clarify details and discuss the scope, timeline and quote.</p>
+</div>
+<div class="promise">
+<strong>Our promise</strong>
+<p class="muted">Honest communication, clear expectations and a solution shaped around your goals. We don't promise overnight results or guaranteed sales.</p>
+</div>
+</div>
+</section>
+
 </main>
 
 <footer>
-  <div class="wrap footer-inner">
-    <span>© <span id="year"></span> VELORA Digital Studio. All rights reserved.</span>
-    <span>BUILD. ELEVATE. GROW.</span>
-  </div>
+<div class="wrap foot">
+<span>© <span id="year"></span> VELORA Digital Studio. All rights reserved.</span>
+<span>BUILD. ELEVATE. GROW. · Durban, South Africa</span>
+</div>
 </footer>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
+<script>
+const pages = [...document.querySelectorAll('.page')];
+const bar = document.getElementById('progressBar');
+const count = document.getElementById('stepCount');
+const back = document.getElementById('backBtn');
+const next = document.getElementById('nextBtn');
+let current = 0;
+
+function showPage(n) {
+  current = n;
+  pages.forEach((page,i) => page.classList.toggle('active',i === n));
+  bar.style.width = ((n+1)/pages.length*100)+'%';
+  count.textContent = `STEP ${n+1} OF ${pages.length}`;
+  back.disabled = n === 0;
+  next.textContent = n === pages.length-1
+    ? 'Send enquiry via WhatsApp →'
+    : 'Continue →';
+  document.querySelector('.wizard').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+function validPage() {
+  const required = [...pages[current].querySelectorAll('[required]')];
+  for (const field of required) {
+    if (!field.checkValidity()) {
+      field.reportValidity();
+      return false;
+    }
+  }
+  if (current === 1 && !document.querySelector('input[name="services"]:checked')) {
+    alert('Please select at least one service.');
+    return false;
+  }
+  return true;
+}
+
+back.addEventListener('click', () => showPage(Math.max(0,current-1)));
+
+next.addEventListener('click', () => {
+  if (!validPage()) return;
+  if (current < pages.length-1) {
+    showPage(current+1);
+  } else {
+    sendEnquiry();
+  }
+});
+
+document.getElementById('files').addEventListener('change', e => {
+  const files = [...e.target.files];
+  document.getElementById('fileList').textContent = files.length
+    ? files.map(f => `${f.name} (${(f.size/1024/1024).toFixed(1)} MB)`).join(' · ')
+    : 'No files selected.';
+});
+
+function sendEnquiry() {
+  const form = document.getElementById('projectForm');
+  if (!form.reportValidity()) return;
+
+  const data = new FormData(form);
+  const services = data.getAll('services');
+  const files = [...document.getElementById('files').files].map(f => f.name);
+
+  const message = [
+    'Hello VELORA Digital Studio. I would like to submit a project enquiry.',
+    '',
+    'CONTACT DETAILS',
+    `Name: ${data.get('name')}`,
+    `Business: ${data.get('business')}`,
+    `Email: ${data.get('email')}`,
+    `Phone: ${data.get('phone')}`,
+    `Location: ${data.get('location') || 'Not provided'}`,
+    '',
+    'SERVICES',
+    services.join(', '),
+    `Budget: ${data.get('budget')}`,
+    `Preferred start: ${data.get('timeline')}`,
+    '',
+    'PROJECT BRIEF',
+    data.get('brief'),
+    `References: ${data.get('references') || 'None provided'}`,
+    '',
+    `Selected files: ${files.length ? files.join(', ') : 'None'}`,
+    files.length ? 'I will attach these files separately in this WhatsApp chat.' : ''
+  ].filter(Boolean).join('\n');
+
+  const whatsapp = 'https://wa.me/27784954635?text=' + encodeURIComponent(message);
+  window.open(whatsapp,'_blank','noopener');
+}
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
